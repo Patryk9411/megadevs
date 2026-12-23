@@ -1,0 +1,54 @@
+---
+layout: runbook
+title: '#4471 follow-up: two causes behind wrong dates'
+owner: Patryk9411
+status: reviewed
+reviewed: 2026-12-23
+signature: Patryk9411
+---
+
+<script>
+  import Callout from '#lib/kb/Callout.svelte';
+  import CauseTable from '#lib/kb/CauseTable.svelte';
+  import QueueTimeline from '#lib/kb/QueueTimeline.svelte';
+  import RenderStamp from '#lib/kb/RenderStamp.svelte';
+</script>
+
+The original [incident #4471](/kb/incidents/4471) queued one parser fix. The
+reports describe two defects, so support should track and verify each fix separately.
+
+<Callout>
+Keep one ticket per cause. The same subject can hide two problems, and different
+subjects can describe the same problem.
+</Callout>
+
+## What the export shows
+
+<CauseTable ticket={4471} />
+
+- **Shared parser:** For day-first tenants, the shared parser reads month first.
+  Correct the parsing order without changing behavior for month-first tenants.
+- **Booking-v3 form hint:** The form tells day-first tenants to enter month first,
+  even though it interprets the entry day first. Make the visible hint match the
+  form's accepted order. A parser fix alone does not correct this hint.
+
+The table removes overlapping export rows by report ID and uses the tenant's
+locale, booking form and intake channel. The intake tag reflects a guess based
+on the reporter's browser, so it is shown for comparison, not used as the cause.
+The five one-day moves noted by the desk remain in the parser group; they are
+not counted again as a third issue.
+
+## Triage while reports are still arriving
+
+Keep the original incident as a reference. Use the existing
+[subject-based decision](/kb/decisions/0001-dedupe-by-subject) to find candidates
+quickly, not as evidence that the underlying causes match. Before merging,
+check the tenant's locale, booking form and channel. If the tenant is unknown,
+leave the cause unassigned until support can confirm it.
+
+<QueueTimeline ticket={4471} />
+
+The chart covers the exported snapshot, not the current queue. Recompute the
+counts from a fresh export before using the totals for a later status update.
+
+<RenderStamp {signature} />
