@@ -2,7 +2,7 @@
 layout: runbook
 title: '#4471 follow-up: two causes behind wrong dates'
 owner: Patryk9411
-status: reviewed
+status: closed
 reviewed: 2026-12-23
 signature: v1.eyJzdWIiOiIzMDM1OSIsImF1ZCI6ImNoYWxsZW5nZTp3aGF0LWl0LXNob3dzIiwiaWF0IjoxNzk4MDIxNzQzLCJleHAiOjE3OTgxMDgxNDN9.lLAZMoJHCoLaz74hVZR144ZuwaOlN_le6PeAeCb4hTY
 ---
@@ -37,6 +37,16 @@ locale, booking form and intake channel. The intake tag reflects a guess based
 on the reporter's browser, so it is shown for comparison, not used as the cause.
 The five one-day moves noted by the desk remain in the parser group; they are
 not counted again as a third issue.
+
+## Engineering update: closed 5 October
+
+- [Shared parser](https://github.com/Patryk9411/megadevs/issues/1): **Fixed**.
+  Engineering reports `fix(dates): parse dd/mm for eu locales`.
+- [Booking-v3 form hint](https://github.com/Patryk9411/megadevs/issues/2): **Won't fix**.
+  The booking-v3 form was retired, so there is no separate hint fix planned.
+
+The table above describes the original merge in the export, before these
+two issues were filed. The closure decisions do not change the report counts.
 
 ## Triage while reports are still arriving
 
